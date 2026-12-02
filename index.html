@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kotresh Tech Fix | Laptop Service & Networking Expert</title>
+  <style>
+    :root {
+      --bg-dark: #070d19;
+      --bg-card: #0f192d;
+      --bg-card-hover: #15233e;
+      --accent: #00d2ff;
+      --accent-dark: #0082c8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --success: #10b981;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(7, 13, 25, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .hero {
+      padding: 4.5rem 5% 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #112240 0%, var(--bg-dark) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 210, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #04101f;
+      box-shadow: 0 4px 18px rgba(0, 210, 255, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    section {
+      padding: 4rem 5%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-title p {
+      color: var(--text-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: #fff;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .tool-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: #070d19;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1rem;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .estimate-result {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: rgba(0, 210, 255, 0.08);
+      border: 1px solid rgba(0, 210, 255, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .estimate-price {
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+    .success-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success);
+      color: #6ee7b7;
+      font-weight: 500;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 5%;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">KOTRESH <span>TECH FIX</span></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#estimator">Cost Estimator</a>
+      <a href="#booking">Book Repair</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="badge">Laptop Service &amp; Networking Expert</div>
+    <h1>Fast, Reliable <span>Laptop Repair</span> &amp; Network Solutions</h1>
+    <p>From chip-level motherboard diagnostics and SSD upgrades to seamless home and office Wi-Fi networking—expert tech support you can trust.</p>
+    <div class="btn-group">
+      <a href="#booking" class="btn btn-primary">Book a Service</a>
+      <a href="#estimator" class="btn btn-outline">Estimate Repair Cost</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Core Services</h2>
+      <p>Complete hardware, software, and connectivity solutions for individuals and businesses.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Laptop Hardware Repair</h3>
+        <p>Screen replacement, keyboard fixes, hinge repair, battery swaps, and thermal paste servicing for all major brands.</p>
+      </div>
+      <div class="card">
+        <h3>Chip-Level Diagnostics</h3>
+        <p>Advanced motherboard troubleshooting, power IC repair, liquid damage recovery, and BIOS reprogramming.</p>
+      </div>
+      <div class="card">
+        <h3>Speed &amp; Storage Upgrades</h3>
+        <p>NVMe SSD cloning, RAM expansion, and clean OS installation to make slow laptops run like new.</p>
+      </div>
+      <div class="card">
+        <h3>Networking &amp; Wi-Fi Setup</h3>
+        <p>Router configuration, mesh Wi-Fi coverage optimization, LAN cabling, and small office network troubleshooting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="estimator">
+    <div class="section-title">
+      <h2>Quick Service Estimator</h2>
+      <p>Select a service below to view an approximate starting price.</p>
+    </div>
+    <div class="tool-box">
+      <div class="form-group">
+        <label for="serviceSelect">Choose Service Category</label>
+        <select id="serviceSelect" onchange="updateEstimate()">
+          <option value="499">General Diagnostics &amp; Cleaning (₹499)</option>
+          <option value="999">OS Installation &amp; Software Tune-Up (₹999)</option>
+          <option value="1499">Home / Office Wi-Fi &amp; Router Setup (₹1,499)</option>
+          <option value="2499">SSD / RAM Upgrade Labor + Cloning (₹2,499)</option>
+          <option value="3499">Motherboard Chip-Level Repair (Starting ₹3,499)</option>
+        </select>
+      </div>
+      <div class="estimate-result">
+        <span>Estimated Starting Charge:</span>
+        <span class="estimate-price" id="priceDisplay">₹499</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="section-title">
+      <h2>Book a Service Appointment</h2>
+      <p>Submit your issue details and we will reach out to confirm your slot.</p>
+    </div>
+    <div class="tool-box">
+      <form onsubmit="handleBooking(event)">
+        <div class="form-group">
+          <label for="custName">Your Name</label>
+          <input type="text" id="custName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="custPhone">Phone / WhatsApp Number</label>
+          <input type="tel" id="custPhone" placeholder="e.g. +91 98765 43210" required />
+        </div>
+        <div class="form-group">
+          <label for="issueDesc">Device / Network Issue</label>
+          <textarea id="issueDesc" rows="3" placeholder="Describe your laptop model or networking requirement..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Callback</button>
+        <div class="success-msg" id="bookingSuccess">
+          Thank you! Your request for Kotresh Tech Fix has been recorded. We will contact you shortly.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Kotresh Tech Fix — Laptop Service &amp; Networking Expert. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function updateEstimate() {
+      const val = document.getElementById('serviceSelect').value;
+      document.getElementById('priceDisplay').textContent = '₹' + Number(val).toLocaleString('en-IN');
+    }
+    function handleBooking(e) {
+      e.preventDefault();
+      document.getElementById('bookingSuccess').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
